@@ -52,6 +52,8 @@ export function initializeTracking() {
     // Initialize Datadog RUM
     initializeDatadogRUM();
 
+    initializeMatomo();
+
     $('body').on('click', '[data-event]', el => {
         try {
             const event: GAEvent = JSON.parse(
@@ -187,6 +189,90 @@ export function initializeDatadogRUM() {
             config.datadog_rum_session_replay_sample_rate || 20,
         defaultPrivacyLevel: 'mask-user-input',
     });
+}
+
+let matomoInitialized = false;
+
+function getMatomoQueue(): any[] {
+    const win = getBrowserWindow();
+    win._paq = win._paq || [];
+    return win._paq;
+}
+
+function getMatomoUserId(): string | undefined {
+    const { user_full_name, user_display_name } = getServerConfig();
+    if (user_full_name) {
+        return user_full_name;
+    }
+    return user_display_name && user_display_name !== 'anonymousUser'
+        ? user_display_name
+        : undefined;
+}
+
+export function initializeMatomo() {
+    const { matomo_url, matomo_site_id } = getServerConfig();
+    if (matomoInitialized || !matomo_url || !matomo_site_id) {
+        return;
+    }
+    matomoInitialized = true;
+
+    const baseUrl = matomo_url.endsWith('/') ? matomo_url : `${matomo_url}/`;
+    const paq = getMatomoQueue();
+
+    const userId = getMatomoUserId();
+    if (userId) {
+        paq.push(['setUserId', userId]);
+    }
+    paq.push(['setTrackerUrl', `${baseUrl}matomo.php`]);
+    paq.push(['setSiteId', matomo_site_id]);
+    paq.push(['enableLinkTracking']);
+    paq.push(['trackPageView']);
+
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `${baseUrl}matomo.js`;
+    document.head.appendChild(script);
+
+    // The portal is a single-page app, so in-app navigation has to be reported
+    // explicitly. Hash changes are ignored; they don't represent a new page.
+    const pageKey = (location: { pathname: string; search: string }) =>
+        location.pathname + location.search;
+    let lastPageKey = pageKey(window.location);
+    let lastUrl = window.location.href;
+    getBrowserWindow().routingStore.history.listen(
+        (location: { pathname: string; search: string }) => {
+            const key = pageKey(location);
+            if (key === lastPageKey) {
+                return;
+            }
+            lastPageKey = key;
+            const referrer = lastUrl;
+            const url = window.location.href;
+            lastUrl = url;
+            // give the new page a moment to set document.title
+            setTimeout(() => {
+                paq.push(['setReferrerUrl', referrer]);
+                paq.push(['setCustomUrl', url]);
+                paq.push(['setDocumentTitle', document.title]);
+                paq.push(['trackPageView']);
+            }, 1000);
+        }
+    );
+}
+
+export function trackMatomoEvent(
+    category: string,
+    action: string,
+    name?: string
+) {
+    if (!matomoInitialized) {
+        return;
+    }
+    getMatomoQueue().push(
+        name === undefined
+            ? ['trackEvent', category, action]
+            : ['trackEvent', category, action, name]
+    );
 }
 
 export function sendSentryMessage(msg: string) {
