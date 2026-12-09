@@ -49,6 +49,7 @@ export * from './lib/PlotUtils';
 export { default as SimpleCache, ICache, ICacheData } from './lib/SimpleCache';
 export * from './lib/SvgComponentUtils';
 export { default as svgToPdfDownload } from './lib/svgToPdfDownload';
+export * from './lib/downloadTracking';
 export * from './lib/StringUtils';
 export * from './lib/TextTruncationUtils';
 export * from './lib/urls';

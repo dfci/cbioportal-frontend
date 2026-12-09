@@ -5,7 +5,7 @@ import Oncoprint, {
     IGenesetHeatmapTrackSpec,
     IBaseHeatmapTrackSpec,
 } from './Oncoprint';
-import fileDownload from 'react-file-download';
+import { fileDownload } from 'cbioportal-frontend-commons';
 import ifNotDefined from '../../lib/ifNotDefined';
 import { string } from 'yargs';
 

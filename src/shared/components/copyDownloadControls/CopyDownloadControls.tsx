@@ -2,7 +2,7 @@ import * as React from 'react';
 import { Modal, Button } from 'react-bootstrap';
 import { ThreeBounce } from 'better-react-spinkit';
 import { If } from 'react-if';
-import fileDownload from 'react-file-download';
+import { fileDownload } from 'cbioportal-frontend-commons';
 import { action, observable, makeObservable } from 'mobx';
 import { observer } from 'mobx-react';
 const Clipboard = require('clipboard');

@@ -2,7 +2,7 @@ import * as React from 'react';
 import { observer } from 'mobx-react';
 import Helmet from 'react-helmet';
 import { PageLayout } from 'shared/components/PageLayout/PageLayout';
-import { trackMatomoEvent } from 'shared/lib/tracking';
+import { trackDownload } from 'cbioportal-frontend-commons';
 
 const PROFILE_DATA_FILE = 'profile_latest.tar.gz';
 
@@ -205,13 +205,7 @@ export default class DownloadProfileData extends React.Component<{}, State> {
                     <br />
                     <form
                         action={PROFILE_DATA_FILE}
-                        onSubmit={() =>
-                            trackMatomoEvent(
-                                'download',
-                                'profile data',
-                                PROFILE_DATA_FILE
-                            )
-                        }
+                        onSubmit={() => trackDownload(PROFILE_DATA_FILE)}
                     >
                         <button
                             type="submit"

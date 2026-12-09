@@ -14,6 +14,7 @@ import {
     mobxPromiseResolve,
     remoteData,
     svgToPdfDownload,
+    fileDownload,
 } from 'cbioportal-frontend-commons';
 import { getRemoteDataGroupStatus, Mutation } from 'cbioportal-utils';
 import Oncoprint, {
@@ -60,7 +61,6 @@ import { onMobxPromise, toPromise } from 'cbioportal-frontend-commons';
 import { getServerConfig } from 'config/config';
 import LoadingIndicator from 'shared/components/loadingIndicator/LoadingIndicator';
 import { OncoprintJS, RGBAColor, TrackGroupIndex, TrackId } from 'oncoprintjs';
-import fileDownload from 'react-file-download';
 import tabularDownload, { getTabularDownloadData } from './tabularDownload';
 import classNames from 'classnames';
 import {

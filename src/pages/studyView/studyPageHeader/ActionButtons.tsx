@@ -5,9 +5,12 @@ import { action, computed, makeObservable, observable } from 'mobx';
 import styles from '../styles.module.scss';
 import autobind from 'autobind-decorator';
 import { getPatientViewUrl } from 'shared/api/urls';
-import { DefaultTooltip, getBrowserWindow } from 'cbioportal-frontend-commons';
+import {
+    DefaultTooltip,
+    getBrowserWindow,
+    fileDownload,
+} from 'cbioportal-frontend-commons';
 import VirtualStudy from 'pages/studyView/virtualStudy/VirtualStudy';
-import fileDownload from 'react-file-download';
 import { Else, If, Then } from 'react-if';
 import { StudyViewPageStore } from 'pages/studyView/StudyViewPageStore';
 import classNames from 'classnames';

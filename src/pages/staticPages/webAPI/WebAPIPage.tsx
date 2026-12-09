@@ -5,7 +5,7 @@ import { PageLayout } from '../../../shared/components/PageLayout/PageLayout';
 import './styles.scss';
 import Helmet from 'react-helmet';
 import { getServerConfig } from 'config/config';
-import { getBrowserWindow } from 'cbioportal-frontend-commons';
+import { getBrowserWindow, trackDownload } from 'cbioportal-frontend-commons';
 import { buildCBioPortalAPIUrl } from 'shared/api/urls';
 import { SUPPORTED_DAT_METHODS } from 'shared/constants';
 
@@ -37,6 +37,7 @@ export default class WebAPIPage extends React.Component<{}, {}> {
     async downloadDataAccessTokenFile() {
         const tokenUrl = buildCBioPortalAPIUrl('api/data-access-token');
         window.open(tokenUrl, '_blank');
+        trackDownload('data access token');
     }
 
     renderDataAccessTokensDiv() {

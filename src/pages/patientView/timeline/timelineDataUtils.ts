@@ -1,7 +1,7 @@
 import { ClinicalEvent, ClinicalEventData } from 'cbioportal-ts-api-client';
 import _ from 'lodash';
 import JSZip from 'jszip';
-import fileDownload from 'react-file-download';
+import { fileDownload } from 'cbioportal-frontend-commons';
 
 const HEADERS = ['PATIENT_ID', 'START_DATE', 'STOP_DATE', 'EVENT_TYPE'];
 

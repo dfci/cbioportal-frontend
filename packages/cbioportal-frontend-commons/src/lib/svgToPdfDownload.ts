@@ -1,6 +1,7 @@
 import svg2pdf from 'svg2pdf.js';
 import { jsPDF } from 'jspdf-yworks';
 import request from 'superagent';
+import { trackDownload } from './downloadTracking';
 
 export const FREE_SANS_PUBLIC_URL =
     'https://frontend.cbioportal.org/common/FreeSans.json';
@@ -53,5 +54,6 @@ export default async function svgToPdfDownload(
             scale: 1,
         });
         pdf.save(fileName);
+        trackDownload(fileName);
     }
 }

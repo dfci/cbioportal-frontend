@@ -13,7 +13,6 @@ import {
 } from 'mobx';
 import { observer } from 'mobx-react';
 import Draggable from 'react-draggable';
-import fileDownload from 'react-file-download';
 import classnames from 'classnames';
 import {
     DataFilterType,
@@ -25,6 +24,7 @@ import ResidueMappingCache from 'shared/cache/ResidueMappingCache';
 import {
     DefaultTooltip,
     DownloadControlOption,
+    fileDownload,
 } from 'cbioportal-frontend-commons';
 import { ResidueMapping } from 'genome-nexus-ts-api-client';
 import { CacheData } from 'shared/lib/LazyMobXCache';

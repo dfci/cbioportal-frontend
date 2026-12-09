@@ -9,8 +9,11 @@ import OncoprintControls, {
 import { percentAltered } from '../../../../shared/components/oncoprint/OncoprintUtils';
 import { getServerConfig } from 'config/config';
 import { OncoprintJS, RGBAColor } from 'oncoprintjs';
-import fileDownload from 'react-file-download';
-import { FadeInteraction, svgToPdfDownload } from 'cbioportal-frontend-commons';
+import {
+    FadeInteraction,
+    svgToPdfDownload,
+    fileDownload,
+} from 'cbioportal-frontend-commons';
 import classNames from 'classnames';
 import OncoprinterStore from './OncoprinterStore';
 import autobind from 'autobind-decorator';
