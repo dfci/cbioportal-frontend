@@ -52,6 +52,8 @@ export function initializeTracking() {
     // Initialize Datadog RUM
     initializeDatadogRUM();
 
+    initializeMatomo();
+
     $('body').on('click', '[data-event]', el => {
         try {
             const event: GAEvent = JSON.parse(
@@ -186,6 +188,78 @@ export function initializeDatadogRUM() {
         sessionReplaySampleRate:
             config.datadog_rum_session_replay_sample_rate || 20,
         defaultPrivacyLevel: 'mask-user-input',
+    });
+}
+
+let matomoInitialized = false;
+
+// matomo.js swaps window._paq for its own tracker proxy once it loads, so the
+// queue must be looked up at every call rather than held in a variable.
+function pushToMatomo(command: any[]) {
+    const win = getBrowserWindow();
+    win._paq = win._paq || [];
+    win._paq.push(command);
+}
+
+function getMatomoUserId(): string | undefined {
+    const { user_full_name, user_display_name } = getServerConfig();
+    if (user_full_name) {
+        return user_full_name;
+    }
+    return user_display_name && user_display_name !== 'anonymousUser'
+        ? user_display_name
+        : undefined;
+}
+
+export function initializeMatomo() {
+    const { matomo_url, matomo_site_id } = getServerConfig();
+    if (matomoInitialized || !matomo_url || !matomo_site_id) {
+        return;
+    }
+    matomoInitialized = true;
+
+    const baseUrl = matomo_url.endsWith('/') ? matomo_url : `${matomo_url}/`;
+
+    const userId = getMatomoUserId();
+    if (userId) {
+        pushToMatomo(['setUserId', userId]);
+    }
+    pushToMatomo(['setTrackerUrl', `${baseUrl}matomo.php`]);
+    pushToMatomo(['setSiteId', matomo_site_id]);
+    // Share the visitor cookie with the static pages at the site root, which
+    // track visits before login, so those visits are tied to the user ID.
+    pushToMatomo(['setCookiePath', '/']);
+    pushToMatomo(['enableLinkTracking']);
+    pushToMatomo(['trackPageView']);
+
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `${baseUrl}matomo.js`;
+    document.head.appendChild(script);
+
+    // The portal is a single-page app, so in-app navigation has to be reported
+    // explicitly. Hash changes are ignored; they don't represent a new page.
+    const pageKey = (location: { pathname: string; search: string }) =>
+        location.pathname + location.search;
+    const history = getBrowserWindow().routingStore.history;
+    let lastPageKey = pageKey(history.location);
+    let lastUrl = window.location.href;
+    history.listen((location: { pathname: string; search: string }) => {
+        const key = pageKey(location);
+        if (key === lastPageKey) {
+            return;
+        }
+        lastPageKey = key;
+        const referrer = lastUrl;
+        const url = window.location.href;
+        lastUrl = url;
+        // give the new page a moment to set document.title
+        setTimeout(() => {
+            pushToMatomo(['setReferrerUrl', referrer]);
+            pushToMatomo(['setCustomUrl', url]);
+            pushToMatomo(['setDocumentTitle', document.title]);
+            pushToMatomo(['trackPageView']);
+        }, 1000);
     });
 }
 

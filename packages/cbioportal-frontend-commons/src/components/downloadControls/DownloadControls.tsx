@@ -3,7 +3,7 @@ import FadeInteraction from '../fadeInteraction/FadeInteraction';
 import { observer } from 'mobx-react';
 import { action, computed, makeObservable, observable } from 'mobx';
 import autobind from 'autobind-decorator';
-import fileDownload from 'react-file-download';
+import { fileDownload, trackDownload } from '../../lib/downloadTracking';
 import DefaultTooltip from '../defaultTooltip/DefaultTooltip';
 import classnames from 'classnames';
 import styles from './DownloadControls.module.scss';
@@ -152,16 +152,18 @@ export default class DownloadControls extends React.Component<
 
     @autobind
     private downloadSvg() {
-        this.download(saveSvg, 'svg');
+        this.download((svg, fileName, options) => {
+            saveSvg(svg, fileName, options);
+            trackDownload(fileName);
+        }, 'svg');
     }
 
     @autobind
     private downloadPng() {
-        this.download(
-            (svg, fileName) =>
-                saveSvgAsPng(svg, fileName, { backgroundColor: '#ffffff' }),
-            'png'
-        );
+        this.download((svg, fileName) => {
+            saveSvgAsPng(svg, fileName, { backgroundColor: '#ffffff' });
+            trackDownload(fileName);
+        }, 'png');
     }
 
     @autobind

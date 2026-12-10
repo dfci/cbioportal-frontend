@@ -2,6 +2,9 @@ import * as React from 'react';
 import { observer } from 'mobx-react';
 import Helmet from 'react-helmet';
 import { PageLayout } from 'shared/components/PageLayout/PageLayout';
+import { trackDownload } from 'cbioportal-frontend-commons';
+
+const PROFILE_DATA_FILE = 'profile_latest.tar.gz';
 
 type State = {
     checkBox1: boolean;
@@ -200,7 +203,10 @@ export default class DownloadProfileData extends React.Component<{}, State> {
                     <label style={{ fontSize: '14px' }}>Disagree</label>
                     <br />
                     <br />
-                    <form action="profile_latest.tar.gz">
+                    <form
+                        action={PROFILE_DATA_FILE}
+                        onSubmit={() => trackDownload(PROFILE_DATA_FILE)}
+                    >
                         <button
                             type="submit"
                             id="button"

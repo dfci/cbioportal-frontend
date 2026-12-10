@@ -1,5 +1,5 @@
 import * as React from 'react';
-import fileDownload from 'react-file-download';
+import { fileDownload } from 'cbioportal-frontend-commons';
 import { observer } from 'mobx-react';
 import { observable, makeObservable } from 'mobx';
 import { CopyDownloadLinks } from './CopyDownloadLinks';

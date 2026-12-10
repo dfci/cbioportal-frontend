@@ -96,13 +96,13 @@ import {
     MobxPromiseUnionTypeWithDefault,
     remoteData,
     wrapText,
+    fileDownload,
 } from 'cbioportal-frontend-commons';
 import { getRemoteDataGroupStatus, Mutation } from 'cbioportal-utils';
 import BoxScatterPlot, {
     IBoxScatterPlotData,
 } from '../../../shared/components/plots/BoxScatterPlot';
 import autobind from 'autobind-decorator';
-import fileDownload from 'react-file-download';
 import {
     dataPointIsLimited,
     LegendDataWithId,

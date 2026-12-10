@@ -57,6 +57,8 @@ export interface IServerConfig {
     mygene_info_url: string | null;
     g2s_url: string | null;
     google_analytics_profile_id: string | null;
+    matomo_url: string | null;
+    matomo_site_id: string | null;
     datadog_rum_application_id: string | null;
     datadog_rum_client_token: string | null;
     datadog_rum_site: string | null;
@@ -152,6 +154,7 @@ export interface IServerConfig {
     skin_quick_select_buttons: string | null;
     base_url: string | null;
     user_display_name: string;
+    user_full_name: string | null;
     sessionServiceEnabled: boolean;
     session_url_length_threshold: string;
     mskWholeSlideViewerToken: string;

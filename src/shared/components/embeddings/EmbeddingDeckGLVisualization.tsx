@@ -8,6 +8,7 @@ import {
 } from './EmbeddingTypes';
 
 // Import modular components
+import { trackDownload } from 'cbioportal-frontend-commons';
 import { ToolbarControls } from './controls/ToolbarControls';
 import { SelectionControls } from './controls/SelectionControls';
 import { LegendPanel } from './controls/LegendPanel';
@@ -273,6 +274,7 @@ export class EmbeddingDeckGLVisualization extends React.Component<
                 link.download = `${filename}.png`;
                 link.href = canvas.toDataURL();
                 link.click();
+                trackDownload(link.download);
             }
         }
     };

@@ -2,11 +2,11 @@ import * as React from 'react';
 import {
     DefaultTooltip,
     DownloadControlOption,
+    fileDownload,
 } from 'cbioportal-frontend-commons';
 import { Button, ButtonGroup, ButtonToolbar } from 'react-bootstrap';
 var ClipboardButton = require('react-clipboard.js');
 var Clipboard = require('clipboard');
-import fileDownload from 'react-file-download';
 import _ from 'lodash';
 import {
     PaginationControls,

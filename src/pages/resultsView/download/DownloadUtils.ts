@@ -37,7 +37,7 @@ import {
 import { Alteration } from 'shared/lib/oql/oql-parser';
 import client from 'shared/api/cbioportalClientInstance';
 import { REQUEST_ARG_ENUM } from 'shared/constants';
-import fileDownload from 'react-file-download';
+import { fileDownload } from 'cbioportal-frontend-commons';
 import { GENERIC_ASSAY_CONFIG } from 'shared/lib/GenericAssayUtils/GenericAssayConfig';
 import { CaseAggregatedData } from 'shared/model/CaseAggregatedData';
 import { AnnotatedExtendedAlteration } from 'shared/model/AnnotatedExtendedAlteration';

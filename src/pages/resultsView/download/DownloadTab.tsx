@@ -2,7 +2,6 @@ import * as React from 'react';
 import _ from 'lodash';
 import { action, makeObservable } from 'mobx';
 import { observer } from 'mobx-react';
-import fileDownload from 'react-file-download';
 import {
     ResultsViewPageStore,
     ModifyQueryParams,
@@ -55,7 +54,11 @@ import styles from './styles.module.scss';
 import classNames from 'classnames';
 import OqlStatusBanner from '../../../shared/components/banners/OqlStatusBanner';
 import { WindowWidthBox } from '../../../shared/components/WindowWidthBox/WindowWidthBox';
-import { DefaultTooltip, remoteData } from 'cbioportal-frontend-commons';
+import {
+    DefaultTooltip,
+    remoteData,
+    fileDownload,
+} from 'cbioportal-frontend-commons';
 import { getRemoteDataGroupStatus } from 'cbioportal-utils';
 import LoadingIndicator from 'shared/components/loadingIndicator/LoadingIndicator';
 import {
